@@ -12,15 +12,12 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Download the tested web package
         run: |
-          curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.1.2/rune-depths-web.zip -o site.zip
+          curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.2.0/rune-depths-web.zip -o site.zip
           mkdir site
           unzip -q site.zip -d site
           test -f site/index.html
@@ -28,6 +25,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
