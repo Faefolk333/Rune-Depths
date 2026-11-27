@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Download the tested web package
         run: |
-          curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.1.1/rune-depths-web.zip -o site.zip
+          curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.1.2/rune-depths-web.zip -o site.zip
           mkdir site
           unzip -q site.zip -d site
           test -f site/index.html
