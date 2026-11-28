@@ -20,6 +20,8 @@ jobs:
           curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.3.0/rune-depths-web-030.zip -o site.zip
           mkdir site
           unzip -oq site.zip -d site
+          curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.3.1/rune-depths-entry-031.zip -o entry.zip
+          unzip -oq entry.zip -d site
           test -f site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
