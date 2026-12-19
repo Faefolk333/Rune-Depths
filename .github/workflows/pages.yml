@@ -26,6 +26,10 @@ jobs:
           unzip -oq content.zip -d site
           curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.3.5-test/rune-depths-mobile-035.zip -o mobile.zip
           unzip -oq mobile.zip -d site
+          curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.3.6-test/rune-depths-rpg-036.zip -o rpg.zip
+          unzip -oq rpg.zip -d site
+          test -f site/adventure.js
+          test -f site/sprites/enemy/guard-atlas.png
           test -f site/materials.css
           test -f site/index.html
       - uses: actions/configure-pages@v5
