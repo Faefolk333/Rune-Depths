@@ -30,6 +30,9 @@ jobs:
           unzip -oq rpg.zip -d site
           curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.3.7-test/rune-depths-topics-037.zip -o topics.zip
           unzip -oq topics.zip -d site
+          curl --fail --location --retry 3 https://github.com/Faefolk333/Rune-Depths/releases/download/v0.3.8-test/rune-depths-steady-038.zip -o steady.zip
+          unzip -oq steady.zip -d site
+          grep -q 038steady site/index.html
           grep -q leisureGlow site/expedition.css
           test -f site/adventure.js
           test -f site/sprites/enemy/guard-atlas.png
